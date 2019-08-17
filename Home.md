@@ -65,7 +65,31 @@ That puts the element into "play" on the table.  Once there, you can either **Di
 
 ## Tableau ##
 
-Some games have a  concept of a play space that is a public draw space.  Often there's a fixed number of elements in this space and when one is consumed it's refilled from the draw pile.  The idea here is that this gives players a number of publicly visible options that can be chosen from, often in addition to electing to choose from a (face down) draw pile.  Both the size of the tableau and whether or not it's automatically refilled when an element is taken can be configured through options. 
+Some games have a  concept of a play space that is a public draw space.  Often there's a fixed number of elements in this space and when one is consumed it's refilled from the draw pile.  The idea here is that this gives players a number of publicly visible options that can be chosen from, often in addition to electing to choose from a (face down) draw pile.
+
+Both the size of the tableau and whether or not it's automatically refilled when an element is taken can be configured through options. 
+
+```
+var options = new DeckOptions
+{
+   Tableau = {
+      InitialSize = 0,
+      MaximumSize = 3,
+      MaintainSize = true,
+   }
+};
+var deck = new Deck<TrainTile>(options);
+// Initialization goes here.
+deck.Tableau.DrawUp();  // Fills the tableau
+
+// Draw a card into a hand.
+var hand = deck.Deal();
+deck.Tableau.DrawInto(deck.Tableau[1], hand); // Adds the middle card of our 3-card tableau into the hand.
+Assert.AreEqual(3, deck.Tableau.Count); // Automatically refilled.
+deck.Tableau.Play(deck.Tableau[1]); // Moves the current middle element (which used to be the 3rd element) to the Table.
+Assert.AreEqual(3, deck.Tableau.Count); // Automatically refilled.
+
+```
 
 
 
